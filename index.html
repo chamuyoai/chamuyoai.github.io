@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chamuyo — Act-first craft skills that learn and forget quietly</title>
+  <meta name="description" content="Chamuyo is a tiny, plain-text skill pack that delivers on turn one with zero clarifying questions and zero phase chatter — backed by Chamuyador, AWS Strands, Bedrock Ergo 1.0, and a permanent Amplify Postgres history.">
+  <meta property="og:title" content="Chamuyo — Act-first craft skills that learn and forget quietly">
+  <meta property="og:description" content="Skip the interrogation. Get a sharp draft on turn one, let 7 internal agents test and optimize it in the background, and keep every version forever.">
+  <meta property="og:image" content="https://chismeai.github.io/chamuyo/assets/chamuyo-architecture.png">
+  <meta property="og:url" content="https://chismeai.github.io/chamuyo/">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="title">
+      <h1><img src="assets/icon.svg" alt="" width="44" height="41">Chamuyo</h1>
+      <nav aria-label="Project links">
+        <a href="downloads/chamuyo-oss-starter.zip" download>OSS pack ↓</a>
+        <a href="https://chamuyador.amplify.app" target="_blank" rel="noopener">Studio ↗</a>
+        <a class="repo" href="https://github.com/chismeai/chamuyo">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+    <p class="tagline">Act-first craft skills that learn quietly and forget what stops helping.</p>
+  </header>
+
+  <p>Most AI skills fail in the same three annoying ways: they interview you with four questions before writing a line, they drop generic cliché drafts on unfamiliar prompts, and they tack a robotic phase summary onto the end of every reply.</p>
+  <p><strong>Chamuyo</strong> (Rioplatense Spanish for <em>craft, charm, clever patter</em>) skips all three. Just ask for what you want. You get a real, opinionated draft on turn one, steer it in three words if you want it different, and leave the measuring, forgetting, and version history to <strong>Chamuyador</strong> — the sibling studio living quietly behind it.</p>
+
+  <section id="shadow">
+    <h2>A new prompt, zero questions</h2>
+    <figure>
+      <a href="assets/shadow-rehearsal.png" target="_blank" rel="noopener" aria-label="Open full-size Dual Shadow Rehearsal diagram">
+        <img src="assets/shadow-rehearsal.png" width="1344" height="756" alt="A new unseen prompt goes through two quick silent rehearsals: Imagine A (discard) and Imagine B (discard). A two-line insight extracts what worked and emits a sharp Turn 1 draft immediately.">
+      </a>
+      <figcaption>Dual Shadow Rehearsal fires only on novel prompts with no matching prior lesson.</figcaption>
+    </figure>
+    <p>When you ask for something Chamuyo hasn't seen before, it silently imagines two contrasting takes (say, a predictable wide shot and a tight macro inside a dryer drum), throws both away, writes down a two-line note about what clicked, and hands you the upgraded draft on turn one.</p>
+    <p>Familiar requests skip the rehearsal and pay zero overhead. And if you later say <em>"make it colder"</em> or <em>"shorter balloons"</em>, Chamuyo replays only from the phase that drifted.</p>
+  </section>
+
+  <section id="how">
+    <h2>How Chamuyo + Chamuyador work together</h2>
+    <figure>
+      <a href="assets/chamuyo-architecture.png" target="_blank" rel="noopener" aria-label="Open full-size architecture diagram">
+        <img src="assets/chamuyo-architecture.png" width="1344" height="756" alt="Chamuyo OSS (deslopify, comic-pages, song-craft) runs locally through the Open-Source Pack (local_check.py on any agent host) and syncs with Chamuyador, which runs 7 internal AWS Strands agents pinned to Bedrock Ergo 1.0 and stores every version, experiment, and failure permanently in the free Amplify Postgres database.">
+      </a>
+      <figcaption>Chamuyo handles live execution. Chamuyador acts like the GitHub holder of every task, version, and failure.</figcaption>
+    </figure>
+    <p>I keep <code>chamuyo/</code> intentionally tiny and completely unaware of evaluators, cloud APIs, or optimizers. An automated layer firewall enforces that boundary on every test run.</p>
+    <p><strong>Chamuyador</strong> sits next door. Only <strong>two folders</strong> ever live on Google Drive: <code>chamuyo/</code> (the lean source-of-truth snapshot, updated through zero-approval blind maintenance — adding new atomic silent phases whenever real feedback shows a gap) and expendable <code>chamuyazos/</code> (<code>bus/</code> + <code>data/</code> runs that people can delete anytime). Chamuyador runs <strong>7 real AWS Strands agents</strong> (<code>inspector</code>, <code>cartographer</code>, <code>challenger</code>, <code>judge</code>, <code>diagnostician</code>, <code>optimizer</code>, and <code>steward</code>) pinned strictly to <strong>Amazon Bedrock + Amazon Ergo 1.0</strong> (<code>us.amazon.ergo-1.0</code>), and saves every version, experiment, failure, and interaction permanently in a free <strong>Amplify Gen 3 Postgres database</strong>.</p>
+    <p>If your Google Drive folder ever gets accidentally wiped, Chamuyador rebuilds it straight from Postgres. When local <code>chamuyo/</code> wants updates, it grabs one slim <code>chamuyo-sync-head.json</code> instead of loading years of logs into context.</p>
+  </section>
+
+  <section id="ratchet">
+    <h2>It never goes downhill</h2>
+    <figure>
+      <a href="assets/ratchet-arena.png" target="_blank" rel="noopener" aria-label="Open full-size Monotonic Ratchet illustration">
+        <img src="assets/ratchet-arena.png" width="1344" height="756" alt="Upward monotonic staircase climbing from Gen 0 to Gen 6 without ever dropping. Two dashed regression probes labeled buzzwords and noir bleed bounce off as red X marks, next to four contrasting genre benchmarks: Action, Kids, Music, and Explainer.">
+      </a>
+      <figcaption>Every candidate upgrade is tested against four contrasting under-60s genres before advancing.</figcaption>
+    </figure>
+    <p>Prompt edits usually fix one vibe and silently ruin another — like accidentally forcing dark 8:1 noir shadows onto a kids' daylight storyboard. Chamuyador's monotonic ratchet refuses any downward step, checks every candidate across contrasting benchmarks (<em>Midnight Kowloon Chase</em>, <em>Puddle Jumpers</em>, <em>Roller Rink Disco</em>, <em>Why Solar Cells Click</em>), and stores rejected traps in <code>negative_memory</code> so it doesn't try the same bad idea twice.</p>
+    <p>The same rule applies when Chamuyador optimizes <strong>itself</strong>: no internal agent is ever allowed to grade its own edit. A frozen counterpart and immutable golden anchors block self-inflation, softened strictness, and underpowered promotions (holding until <code>n ≥ 20</code> with BH-FDR <code>q = 0.10</code>).</p>
+  </section>
+
+  <section id="compare">
+    <h2>Same prompt, side by side</h2>
+    <div class="compare">
+      <div class="card">
+        <div class="label">No skill (default chat)</div>
+        <p>"Sure! Before I generate your comic or clean up this flyer, could you answer 4 questions about tone, style, layout, and aspect ratio? Also here's a text outline instead of illustrated pages."</p>
+      </div>
+      <div class="card good">
+        <div class="label">Chamuyo v6.1</div>
+        <p>Strips macro &amp; micro AI slop while preserving every real event fact and original mood, verifies 4-string bass tabs fret-for-fret, and ships finished illustrated comic pages with zero meta-text leaks or baked-in page-number bugs.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="mechanisms">
+    <h2>Mechanisms worth knowing</h2>
+    <ul>
+      <li>
+        <p><strong>Smart forgetting.</strong> Most agent memories rot because they only append. Every Chamuyo lesson decays exponentially by half-life, and two contradicting user signals evict it immediately.</p>
+        <div class="decay-box" aria-label="Half-life memory decay curve showing tactical 30-day and taste 90-day rules crossing the 0.15 eviction threshold">
+          <svg viewBox="0 0 640 130" role="img" aria-label="Exponential decay curve for 30-day tactical rules and 90-day taste rules">
+            <line x1="42" y1="18" x2="42" y2="102" stroke="#d5d3cd" stroke-width="1"/>
+            <line x1="42" y1="102" x2="618" y2="102" stroke="#d5d3cd" stroke-width="1"/>
+            <line x1="42" y1="88" x2="618" y2="88" stroke="#b42318" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <text x="618" y="83" text-anchor="end" font-family="ui-monospace, monospace" font-size="10.5" fill="#b42318">evict &lt; 0.15</text>
+            <path d="M 42 26 Q 160 72, 290 91 T 618 100" fill="none" stroke="#ff7b54" stroke-width="2.4"/>
+            <path d="M 42 22 Q 250 38, 420 60 T 618 78" fill="none" stroke="#4142ab" stroke-width="2.4"/>
+            <text x="48" y="16" font-family="ui-monospace, monospace" font-size="10.5" fill="#5a5a61">confidence = 0.5^(age / ttl)</text>
+            <text x="200" y="64" font-family="ui-monospace, monospace" font-size="10.5" fill="#ff7b54">tactical (30d TTL)</text>
+            <text x="462" y="54" font-family="ui-monospace, monospace" font-size="10.5" fill="#4142ab">taste (90d TTL)</text>
+            <text x="42" y="120" font-family="ui-monospace, monospace" font-size="10" fill="#5a5a61">0d</text>
+            <text x="320" y="120" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#5a5a61">90d</text>
+            <text x="618" y="120" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#5a5a61">180d</text>
+          </svg>
+        </div>
+      </li>
+      <li><strong>Model-shift drift watch.</strong> Canaries compare baseline (no-skill) against each phase. When newer models handle a scaffolding rule unaided, that phase gets retired to save tokens.</li>
+      <li><strong>Detached Strands optimization.</strong> When running on AWS Amplify CDN, Chamuyador knows it isn't inside a local Python workstation or Hydrogen chat host. It signs portable <code>SHA-256</code> experiment specs (<code>TPE</code>, <code>Thompson</code>, <code>Pareto</code>, <code>BayesBenchModel</code>) that run detached via Python or GitHub Actions and verify back cleanly on drop-in.</li>
+      <li><strong>Plain UTF-8 only.</strong> No <code>.docx</code>, no auto-converted Google Docs (rejected hard as <code>TIER1_GOOGLE_DOC_FORMAT_DEFECT</code>), and zero dead knobs — every parameter in <code>taste-matrix.json</code> traces directly to live <code>SKILL.md</code> prose.</li>
+    </ul>
+  </section>
+
+  <section id="community">
+    <h2>Open-Source Community Edition (3 Flagship Crafts)</h2>
+    <p>You don't need a cloud server or a bloated multi-skill install to use Chamuyo. <code>public/chamuyo/</code> exports a verified open-source pack with <strong>1 root <code>SKILL.md</code></strong>, zero server dependencies, and the three flagship community crafts:</p>
+    <div class="skills-grid">
+      <div class="skill-item"><code>deslopify</code><span class="cat">OSS · craft</span><p>Macro + micro AI-slop cleanup for posters, flyers &amp; comic pages — keeps every real fact and original mood.</p></div>
+      <div class="skill-item"><code>comic-pages</code><span class="cat">OSS · creative</span><p>Continuity-locked comic creation with 8–10p waves, kinetic sheets, fixed landmarks, wearable deltas &amp; post-wave visual QA.</p></div>
+      <div class="skill-item"><code>song-craft</code><span class="cat">OSS · creative</span><p>Prosody-aligned lyrics, regional pockets, harmony &amp; mathematically fret-to-pitch verified 4-string bass riffs.</p></div>
+    </div>
+    <p style="margin-top:12px;color:#5a5a61;font-size:14px;">Run <code>python3 scripts/local_check.py</code> offline with standard Python 3 to lint phases, verify bass tab math, run routing smoke tests, decay local memories with <code>.bak</code> backups, or build a 2-file scanner-safe thin shell for strict cloud hosts. See <code>install/agent-bootstrap.md</code> and <code>install/claude-codex-antigravity.md</code> to drop Chamuyo into Antigravity, Claude Code, Codex CLI, Cursor, or Google Agent in 60 seconds.</p>
+  </section>
+
+  <section id="setup">
+    <h2>Trying it out</h2>
+    <div class="downloads-row">
+      <a href="downloads/chamuyo-oss-starter.zip" download>chamuyo-oss-starter.zip (3 OSS crafts) ↓</a>
+      <a href="downloads/chamuyo-oss-thin-shell.zip" download>chamuyo-oss-thin-shell.zip (2-file shell) ↓</a>
+      <a href="downloads/chamuyo-oss-sync-head.json" download>oss-sync-head.json ↓</a>
+    </div>
+    <ol>
+      <li>Download <code>chamuyo-oss-starter.zip</code> (or copy <code>public/chamuyo/</code>) into Antigravity, Claude Code, Codex CLI, Cursor, or Google Drive. Zero server required.</li>
+      <li>Test and update locally anytime with standard Python 3 (no API keys, no server):</li>
+    </ol>
+    <div class="command"><code>python3 public/chamuyo/scripts/local_check.py &amp;&amp; python3 chamuyo/scripts/local_check.py --update-local</code><button type="button" aria-label="Copy local check command">Copy</button></div>
+    <ol start="3">
+      <li>Want the full <strong>Chamuyador</strong> runner locally (real AWS Strands Cascade + Optimizer + 7 internal agents + pytest)?</li>
+    </ol>
+    <div class="command"><code>cd chamuyador/runner &amp;&amp; uv venv --python 3.13 &amp;&amp; uv pip install --python .venv/bin/python -e ".[dev]" &amp;&amp; .venv/bin/pytest -v</code><button type="button" aria-label="Copy runner command">Copy</button></div>
+    <ol start="4">
+      <li>Or explore the live deployed studio on AWS Amplify (with Postgres version history, Drive sync, and pinned IAM Bedrock Ergo 1.0 bridge): <a href="https://chamuyador.amplify.app" target="_blank" rel="noopener">chamuyador.amplify.app ↗</a></li>
+    </ol>
+  </section>
+
+  <footer>
+    <a href="https://chismeai.github.io/">← Chisme</a>
+    <a href="https://github.com/chismeai/chamuyo/blob/main/public/chamuyo/SKILL.md">Community SKILL.md ↗</a>
+    <a href="https://chamuyador.amplify.app" target="_blank" rel="noopener">Chamuyador Studio ↗</a>
+    <a href="downloads/chamuyo-oss-starter.zip" download>OSS pack ↓</a>
+  </footer>
+</main>
+</body>
+</html>
